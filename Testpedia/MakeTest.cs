@@ -1,5 +1,4 @@
-﻿using Microsoft.Data.Sqlite;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -199,18 +198,34 @@ namespace Testpedia
             {
                 if (Question.Text != null || Question.Text != string.Empty)
                 {
-                    string sql = "Insert into Sorular(Question,Tanswer,Fanswer1,Fanswer2,Fanswer3,Testcode,Title) Values('" + Question.Text + "','" + Answers.Single(x => x.Name == ("Answer1" + (i + 1).ToString())).Text + "','" +
-                                             Answers.Single(x => x.Name == ("Answer2" + (i + 1).ToString())).Text + "','" + Answers.Single(x => x.Name == ("Answer3" + (i + 1).ToString())).Text + "','" + Answers.Single(x => x.Name == ("Answer4" + (i + 1).ToString())).Text + "','" + generatedtestcode + "','"+title.Text+ "')";
-                    savequestion(sql);
+                    string number = (i + 1).ToString();
+                    savequestion(
+                        Question.Text,
+                        Answers.Single(x => x.Name == "Answer1" + number).Text,
+                        Answers.Single(x => x.Name == "Answer2" + number).Text,
+                        Answers.Single(x => x.Name == "Answer3" + number).Text,
+                        Answers.Single(x => x.Name == "Answer4" + number).Text,
+                        generatedtestcode,
+                        title.Text);
                 }
                 i++;
             }
         }
-        public static bool savequestion(string sql)
+        public static bool savequestion(string question, string trueAnswer, string falseAnswer1,
+            string falseAnswer2, string falseAnswer3, string testcode, string title)
         {
+            string sql = "insert into Sorular(Question,Tanswer,Fanswer1,Fanswer2,Fanswer3,Testcode,Title) " +
+                         "values(@question,@tanswer,@fanswer1,@fanswer2,@fanswer3,@testcode,@title)";
             SQLiteCommand cmd = new SQLiteCommand(sql, Connect.connection);
+            cmd.Parameters.AddWithValue("@question", question);
+            cmd.Parameters.AddWithValue("@tanswer", trueAnswer);
+            cmd.Parameters.AddWithValue("@fanswer1", falseAnswer1);
+            cmd.Parameters.AddWithValue("@fanswer2", falseAnswer2);
+            cmd.Parameters.AddWithValue("@fanswer3", falseAnswer3);
+            cmd.Parameters.AddWithValue("@testcode", testcode);
+            cmd.Parameters.AddWithValue("@title", title);
             Connect.connection.Open();
-            cmd.ExecuteReader();
+            cmd.ExecuteNonQuery();
             Connect.connection.Close();
 
             return true;

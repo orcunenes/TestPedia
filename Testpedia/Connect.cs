@@ -10,6 +10,7 @@ namespace Testpedia
 {
     public class Connect
     {
-       public static SQLiteConnection connection = new SQLiteConnection("Data Source=C:\\Users\\orcue\\source\\repos\\Testpedia\\TestPediaDB.db;Version=3;");
+       public static SQLiteConnection connection = new SQLiteConnection(
+            "Data Source=" + System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TestPediaDB.db") + ";Version=3;");
     }
 }

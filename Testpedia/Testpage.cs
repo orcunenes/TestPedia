@@ -35,9 +35,10 @@ namespace Testpedia
 
 
 
-            string sql = "select * from Sorular where Testcode=" + testcode;
+            string sql = "select * from Sorular where Testcode=@testcode";
             Connect.connection.Open();
             SQLiteCommand cmd = new SQLiteCommand(sql, Connect.connection);
+            cmd.Parameters.AddWithValue("@testcode", testcode);
             SQLiteDataReader reader = cmd.ExecuteReader();
             while (reader.Read())
             {
